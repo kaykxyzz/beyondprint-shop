@@ -86,25 +86,7 @@ header.sc{box-shadow:var(--sh-card)}
 .hero .blackbar{display:inline-block;background:var(--bp-black);color:#fff;font-family:var(--font-tall);font-weight:500;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;padding:10px 20px}
 .hero .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .hero .fine{margin-top:20px;font-size:12px;font-weight:300;color:var(--muted)}
-/* interactive gradient background (assets/hero-gradient.js); concrete stays as the fallback */
-.hero .hero-gl{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none;opacity:0;transition:opacity .5s ease}
-.hero.gl-on{background:#316b64}
-.hero.gl-on .hero-gl{opacity:1}
-.hero.gl-on .wm{opacity:.09}
-.hero.gl-on .loc{color:#fff}
-.hero.gl-on .fine{color:var(--bp-charcoal)}
-.hero.gl-on .ctas .btn-teal{background:var(--bp-black);color:#fff}
-.hero.gl-on .ctas .btn-teal:hover{background:var(--bp-charcoal)}
 @media(max-width:640px){.hero .inner{padding:calc(var(--hd-h,64px) + 28px) 20px 44px}.hero h1 .outline{-webkit-text-stroke:2px var(--bp-black)}.hero .blackbar{font-size:11px;letter-spacing:.16em;line-height:1.6}}
-
-/* delivery & ordering */
-.shipfaq{padding:100px 0;background:var(--grey-1)}
-.sfgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:10px}
-.sf{background:#fff;border:2px solid var(--bp-black);padding:22px}
-.sf b{display:block;font-family:var(--font-tall);font-weight:500;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--bp-black);margin-bottom:10px}
-.sf p{font-size:14px;line-height:1.6}
-@media(max-width:1000px){.sfgrid{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){.shipfaq{padding:64px 0}.sfgrid{grid-template-columns:1fr}}
 
 /* marquee */
 .marq{background:var(--bp-black);color:#fff;overflow:hidden;padding:18px 0;white-space:nowrap}
@@ -166,7 +148,7 @@ header.sc{box-shadow:var(--sh-card)}
 /* about */
 .about{padding:var(--sec) 0;background:var(--grey-1)}
 .about .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
-.about p{font-size:15.5px;font-weight:300;color:var(--muted);margin-bottom:16px;max-width:520px}
+.about p{font-size:15.5px;font-weight:300;color:var(--muted);margin-bottom:16px;max-width:520px;text-wrap:pretty}
 .about p b{font-weight:600;color:var(--bp-charcoal)}
 .acard{background:var(--bp-charcoal);color:#fff;padding:40px;position:relative;overflow:hidden}
 .acard .wm{position:absolute;right:-60px;bottom:-60px;width:260px;opacity:.1;transform:rotate(-10deg)}
@@ -382,7 +364,6 @@ footer.site{background:var(--bp-black);color:#fff;padding:72px 0 0}
 </header>
 
 <section class="hero">
-  <canvas class="hero-gl" aria-hidden="true"></canvas>
   <img class="wm" src="assets/logo-white.svg" alt="">
   <div class="inner">
     <div class="loc">Yeppoon · Capricorn Coast · QLD</div>
@@ -403,8 +384,8 @@ footer.site{background:var(--bp-black);color:#fff;padding:72px 0 0}
 
 <div class="marq" aria-hidden="true">
   <div class="track">
-    <span>Custom Apparel</span><span>Business Cards</span><span>Mine Spec</span><span>Flags &amp; Banners</span><span>Headwear</span><span>Docket Books</span><span>Stickers &amp; Labels</span><span>Drinkware</span><span>Promo Merch</span><span>Fishing Shirts</span>
-    <span>Custom Apparel</span><span>Business Cards</span><span>Mine Spec</span><span>Flags &amp; Banners</span><span>Headwear</span><span>Docket Books</span><span>Stickers &amp; Labels</span><span>Drinkware</span><span>Promo Merch</span><span>Fishing Shirts</span>
+    <span>Custom Apparel</span><span>Business Cards</span><span>Hi Vis</span><span>Signage</span><span>Headwear</span><span>Docket Books</span><span>Stickers &amp; Labels</span><span>Drinkware</span><span>Promo Merch</span><span>Fishing Shirts</span>
+    <span>Custom Apparel</span><span>Business Cards</span><span>Hi Vis</span><span>Signage</span><span>Headwear</span><span>Docket Books</span><span>Stickers &amp; Labels</span><span>Drinkware</span><span>Promo Merch</span><span>Fishing Shirts</span>
   </div>
 </div>
 
@@ -422,29 +403,30 @@ footer.site{background:var(--bp-black);color:#fff;padding:72px 0 0}
       <div class="pcard rev">
         <div class="tex"><img loading="lazy" decoding="async" src="assets/mock-print.webp" alt="Beyond Print business cards"><span class="n">01</span></div>
         <div class="bd">
-          <h3>Print &amp; Sticker Solutions</h3>
-          <p>Commercial print done in-house — business cards and docket books to stickers, labels and acrylic.</p>
+          <h3>Print, Sticker &amp; Signage</h3>
+          <p>Commercial print and signage done in-house — business cards and docket books to stickers, acrylic and event signage.</p>
           <ul>
             <li>Business print</li>
             <li>Stickers &amp; labels</li>
-            <li>Wide format</li>
+            <li>Signage</li>
+            <li>Acrylic signage</li>
+            <li>Event signage</li>
             <li>Docket books</li>
             <li>Flyers &amp; brochures</li>
-            <li>Acrylic prints</li>
           </ul>
-          <a class="go" href="print/">Explore print &amp; stickers <b>→</b></a>
+          <a class="go" href="print/">Explore print &amp; signage <b>→</b></a>
         </div>
       </div>
       <div class="pcard rev">
         <div class="tex"><img loading="lazy" decoding="async" src="assets/mock-cap.webp" alt="Beyond Print embroidered snapback"><span class="n">02</span></div>
         <div class="bd">
           <h3>Promo Solutions</h3>
-          <p>Branded merch people actually keep — drinkware, headwear, flags and giveaways that work.</p>
+          <p>Branded merch people actually keep — drinkware, towels, engravables and giveaways that work.</p>
           <ul>
             <li>Promo &amp; merchandise</li>
             <li>Drinkware &amp; coolers</li>
-            <li>Headwear</li>
-            <li>Flags &amp; banners</li>
+            <li>Custom sand-free towels</li>
+            <li>Engravables</li>
             <li>Keyrings &amp; magnets</li>
             <li>Corporate gifts</li>
           </ul>
@@ -455,12 +437,12 @@ footer.site{background:var(--bp-black);color:#fff;padding:72px 0 0}
         <div class="tex"><img loading="lazy" decoding="async" src="assets/mock-fishing.webp" alt="Custom sublimated fishing shirt"><span class="n">03</span></div>
         <div class="bd">
           <h3>Apparel Solutions</h3>
-          <p>Uniforms and custom apparel — printed, embroidered or fully sublimated on-site.</p>
+          <p>Uniforms, workwear and custom apparel — printed and embroidered on-site.</p>
           <ul>
             <li>Custom apparel</li>
             <li>Polos &amp; uniforms</li>
-            <li>Workwear &amp; mine spec</li>
-            <li>Sublimated shirts</li>
+            <li>Workwear &amp; hi vis</li>
+            <li>Headwear</li>
             <li>Custom fishing shirts</li>
             <li>Embroidery</li>
           </ul>
@@ -487,8 +469,8 @@ footer.site{background:var(--bp-black);color:#fff;padding:72px 0 0}
       <a class="cat rev" href="shop/#cat-apparel"><div class="im"><img loading="lazy" decoding="async" src="assets/mock-fishing.webp" alt="Custom fishing shirts"></div><div class="bar">Fishing Shirts<span>Fully custom</span></div></a>
       <a class="cat rev" href="shop/#cat-apparel"><div class="im"><img loading="lazy" decoding="async" src="assets/mock-polo.webp" alt="Polos & uniforms"></div><div class="bar">Polos &amp; Uniforms<span>180+ styles</span></div></a>
       <a class="cat rev" href="shop/#cat-stickers"><div class="im"><img loading="lazy" decoding="async" src="assets/mock-stickers.webp" alt="Stickers & labels"></div><div class="bar">Stickers &amp; Labels<span>Made in-house</span></div></a>
-      <a class="cat rev" href="shop/#cat-promo"><div class="im"><img loading="lazy" decoding="async" src="assets/site/home--flags-event-banners.webp" alt="Flags & banners"></div><div class="bar">Flags &amp; Banners<span>Made in-house</span></div></a>
-      <a class="cat rev" href="shop/#cat-print"><div class="im"><img loading="lazy" decoding="async" src="assets/mock-print.webp" alt="Business print"></div><div class="bar">Business Print<span>Cards to catalogues</span></div></a>
+      <a class="cat rev" href="shop/#cat-print"><div class="im"><img loading="lazy" decoding="async" src="assets/site/sign--yeppoon-pharmacy-fascia-signs.webp" alt="Shopfront signage for Yeppoon Day &amp; Night Pharmacy"></div><div class="bar">Signage<span>Made in-house</span></div></a>
+      <a class="cat rev" href="shop/#cat-print"><div class="im"><img loading="lazy" decoding="async" src="assets/mock-print.webp" alt="Business print"></div><div class="bar">Business Print<span>Cards to brochures</span></div></a>
       <a class="cat rev" href="shop/#cat-promo"><div class="im"><img loading="lazy" decoding="async" src="assets/mock-cooler.webp" alt="Drinkware & coolers"></div><div class="bar">Drinkware &amp; Coolers<span>90+ styles</span></div></a>
     </div>
   </div>
@@ -571,9 +553,9 @@ footer.site{background:var(--bp-black);color:#fff;padding:72px 0 0}
   <div class="wrap">
     <div class="sec-head rev">
       <div>
-        <div class="kicker">Fresh from the shop floor</div>
+        <div class="kicker">Specials</div>
         <h2 class="h2">Real jobs. Real deals.</h2>
-        <p class="sub">A taste of what leaves the workshop every week.</p>
+        <p class="sub">Bundles and giveaways on right now — grab one before it's gone.</p>
       </div>
       <a class="btn btn-dark" href="shop/">Shop the range <span class="arw">→</span></a>
     </div>
@@ -609,7 +591,7 @@ footer.site{background:var(--bp-black);color:#fff;padding:72px 0 0}
       <div class="kicker">About Beyond Print</div>
       <h2 class="h2">Made in Yeppoon.<br>Shipped everywhere.</h2>
       <p style="margin-top:18px">We're a <b>print, apparel and promo shop on the Capricorn Coast</b> with a full in-house design service — so your branding stays consistent across every product we make for you.</p>
-      <p>We love pushing the boundaries and delivering more than just products. Our design team has <b>no hesitation in rejecting ugly ideas</b> — that's a feature, not a bug. We believe in quality before price, we don't take shortcuts, and we back our depth of experience and skills on every job.</p>
+      <p>We love pushing the boundaries and delivering more than just products. Our design team has <b>no hesitation in rejecting ugly ideas</b> — that's a feature, not a bug. We believe in quality before price, we don't take shortcuts, and we back our depth of experience and skills on&nbsp;every&nbsp;job.</p>
       <a class="btn btn-dark" style="margin-top:14px" href="#quote">Start your enquiry <span class="arw">→</span></a>
     </div>
     <div class="acard rev">
@@ -617,29 +599,10 @@ footer.site{background:var(--bp-black);color:#fff;padding:72px 0 0}
       <img class="lg" src="assets/logo-white.svg" alt="Beyond Print">
       <div class="grid">
         <div class="cell"><b>Design</b><span>In-house studio</span></div>
-        <div class="cell"><b>Print</b><span>Digital &amp; wide format</span></div>
+        <div class="cell"><b>Print</b><span>Digital print &amp; signage</span></div>
         <div class="cell"><b>Embroidery</b><span>On-site machines</span></div>
         <div class="cell"><b>Delivery</b><span>Australia-wide</span></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="shipfaq" id="delivery">
-  <div class="wrap">
-    <div class="sec-head rev">
-      <div>
-        <div class="kicker">Delivery &amp; ordering</div>
-        <h2 class="h2">Ordered online.<br>Posted to your door.</h2>
-        <p class="sub">Everything in the shop ships Australia-wide from our Yeppoon workshop.</p>
-      </div>
-      <a class="btn btn-outline" href="shop/">Start shopping <span class="arw">→</span></a>
-    </div>
-    <div class="sfgrid">
-      <div class="sf rev"><b>What it costs</b><p>Standard delivery is $14.95 and free on orders over $250. Express is $24.95. Pick up from 44 McBean Street, Yeppoon, is always free.</p></div>
-      <div class="sf rev"><b>How long it takes</b><p>Your free art proof arrives within one business day. Once you approve it, most orders are made in 5–10 business days, then 1–7 days in the post.</p></div>
-      <div class="sf rev"><b>Where we send</b><p>Anywhere in Australia with Australia Post or courier. Remote and island addresses can take a few extra days.</p></div>
-      <div class="sf rev"><b>Tracking &amp; misprints</b><p>Every parcel gets a tracking link by email. If anything arrives misprinted or damaged, tell us within 7 days and we reprint it free.</p></div>
     </div>
   </div>
 </section>
@@ -682,14 +645,14 @@ footer.site{background:var(--bp-black);color:#fff;padding:72px 0 0}
       <img loading="lazy" decoding="async" class="wm" src="assets/circle-text.webp" alt="">
       <div>
         <div class="kicker">Tell us what you need</div>
-        <h2>Quotes made <span class="script">easy.</span></h2>
+        <h2>Quotes made <span class="script">Easy.</span></h2>
         <p class="pitch">Send a quick brief — product, quantity, deadline — and one of our team will come back with options and honest pricing. No obligation. Real humans, not AI.</p>
         <div class="alt">
           <b>Prefer to talk?</b>
           <a href="tel:+61749302574">07 4930 2574</a>
           <a href="mailto:hello@beyondprint.com.au">hello@beyondprint.com.au</a>
           <a href="contact/">Showroom · 44 McBean Street, Yeppoon QLD</a>
-          <a href="https://www.beyondprint.com.au/" target="_blank" rel="noopener">Shopfront signs or vehicle wraps? Visit our services site ↗</a>
+          <a href="https://www.beyondprint.com.au/" target="_blank" rel="noopener">Shopfront signs or vehicle graphics? Visit our services site ↗</a>
         </div>
       </div>
       <form class="qform" onsubmit="return qsend(this)">
@@ -722,16 +685,16 @@ footer.site{background:var(--bp-black);color:#fff;padding:72px 0 0}
       </div>
     </div>
     <div>
-      <h4>Print &amp; Stickers</h4>
-      <ul><li><a href="print/">Business print</a></li><li><a href="stickers/">Stickers &amp; labels</a></li><li><a href="https://www.beyondprint.com.au/" target="_blank" rel="noopener">Signs &amp; vehicle branding ↗</a></li></ul>
+      <h4>Print, Signs &amp; Stickers</h4>
+      <ul><li><a href="print/">Business print</a></li><li><a href="stickers/">Stickers &amp; labels</a></li><li><a href="https://www.beyondprint.com.au/" target="_blank" rel="noopener">Signs &amp; vehicle graphics ↗</a></li></ul>
     </div>
     <div>
       <h4>Promo</h4>
-      <ul><li><a href="promo/">Promo &amp; merch</a></li><li><a href="promo/">Drinkware &amp; coolers</a></li><li><a href="promo/">Headwear</a></li><li><a href="promo/">Flags &amp; banners</a></li></ul>
+      <ul><li><a href="promo/">Promo &amp; merch</a></li><li><a href="promo/">Drinkware &amp; coolers</a></li><li><a href="promo/">Sand-free towels</a></li><li><a href="promo/">Engravables</a></li></ul>
     </div>
     <div>
       <h4>Apparel</h4>
-      <ul><li><a href="apparel/">Custom apparel</a></li><li><a href="apparel/">Polos &amp; uniforms</a></li><li><a href="apparel/">Sublimated shirts</a></li><li><a href="apparel/">Fishing shirts</a></li></ul>
+      <ul><li><a href="apparel/">Custom apparel</a></li><li><a href="apparel/">Polos &amp; uniforms</a></li><li><a href="apparel/">Workwear &amp; hi vis</a></li><li><a href="apparel/">Headwear</a></li><li><a href="apparel/">Fishing shirts</a></li></ul>
     </div>
     <div>
       <h4>Company</h4>
@@ -759,6 +722,5 @@ function qsend(f){[...f.children].forEach(c=>{if(!c.classList.contains('qok'))c.
 <script src="assets/products.js" defer></script>
 <script src="assets/search.js" defer></script>
 <script src="assets/cart.js" defer></script>
-<script src="assets/hero-gradient.js" defer></script>
 </body>
 </html>

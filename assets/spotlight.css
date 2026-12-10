@@ -1,25 +1,23 @@
-:root{--fx-blur:1px;--fx-dim:.55}
-/* Focus cards: hovering a card softly blurs its neighbours. CSS only. */
+/* Cards: the hovered card grows a little; its neighbours stay as they are. CSS only. */
 @media (hover:hover){
   :is(.sgrid,.cgrid,.tgrid,.ggrid,.pgrid)>:is(.prod,.cat,.tile,.gitem,.pcard).on,
   :is(.sgrid,.cgrid,.tgrid,.ggrid,.pgrid)>:is(.prod,.cat,.tile,.gitem,.pcard):not(.rev){
-    transition:filter .35s ease,opacity .35s ease,transform .22s ease,box-shadow .22s ease}
-  :is(.sgrid,.cgrid,.tgrid,.ggrid,.pgrid):has(>:hover)>:is(.prod,.cat,.tile,.gitem,.pcard):not(:hover){
-    filter:blur(var(--fx-blur)) saturate(.7);opacity:var(--fx-dim)}
+    transition:scale .25s ease,transform .22s ease,box-shadow .22s ease}
+  :is(.sgrid,.cgrid,.tgrid,.ggrid,.pgrid)>:is(.prod,.cat,.tile,.gitem,.pcard):hover{scale:1.03;position:relative;z-index:2}
 }
 @media (prefers-reduced-motion:reduce){
-  :is(.sgrid,.cgrid,.tgrid,.ggrid,.pgrid):has(>:hover)>:is(.prod,.cat,.tile,.gitem,.pcard):not(:hover){filter:none;opacity:.6}
+  :is(.sgrid,.cgrid,.tgrid,.ggrid,.pgrid)>:is(.prod,.cat,.tile,.gitem,.pcard):hover{scale:none}
 }
 
 /* Top bar: one underline that glides between links; the other links soften. */
 .nav nav{position:relative}
 .nav nav a,.nav nav a:hover,.nav nav a.on{border-bottom-color:transparent}
-.nav nav a{transition:filter .4s ease,opacity .4s ease}
+.nav nav a{transition:color .2s ease}
+.nav nav a:hover{color:var(--bp-teal-deep,#468e86)}
 .nav nav .ind{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--bp-teal);pointer-events:none;opacity:0;
   transition:transform .6s cubic-bezier(.22,1,.36,1),width .6s cubic-bezier(.22,1,.36,1),opacity .3s ease}
 .nav nav.ind-on .ind{opacity:1}
-@media (hover:hover){.nav nav:has(a:hover) a:not(:hover){filter:blur(var(--fx-blur));opacity:var(--fx-dim)}}
-@media (prefers-reduced-motion:reduce){.nav nav .ind{transition:opacity .2s ease}.nav nav:has(a:hover) a:not(:hover){filter:none}}
+@media (prefers-reduced-motion:reduce){.nav nav .ind{transition:opacity .2s ease}}
 
 /* Real jobs: the hovered card floats up, grows and tilts with the cursor;
    its neighbours make room and spring back like linked carriages. */
@@ -53,15 +51,9 @@
   .sec-head:has(>.btn,>.script-tag)>.script-tag{margin-top:-10px;line-height:1}
 }
 
-/* Buttons: hovering one softens the buttons beside it; in the header, the button and the links soften each other. */
+/* Buttons: only the hovered button changes; nothing around it fades. */
 @media (hover:hover){
-  .btn{transition:filter .35s ease,opacity .35s ease,background .18s,color .18s,border-color .18s,transform .18s,box-shadow .18s}
-  :has(>.btn:hover)>.btn:not(:hover){filter:blur(var(--fx-blur));opacity:var(--fx-dim)}
-  .nav:has(>.cta:hover) :is(nav a,.search),.nav:has(nav a:hover) :is(.cta,.search){filter:blur(var(--fx-blur));opacity:var(--fx-dim)}
-  .nav .search,.nav .cta{transition:filter .35s ease,opacity .35s ease,background .18s,color .18s}
-}
-@media (prefers-reduced-motion:reduce){
-  :has(>.btn:hover)>.btn:not(:hover),.nav:has(>.cta:hover) :is(nav a,.search),.nav:has(nav a:hover) :is(.cta,.search){filter:none}
+  .btn{transition:background .18s,color .18s,border-color .18s,transform .18s,box-shadow .18s}
 }
 
 /* Shelby accents: a few sizes up so the script reads clearly. */
@@ -85,14 +77,15 @@ h1 .script,h2 .script,.qpanel h2 .script,.ctaband h2 .script{font-size:1.15em}
   .nav .cta .arw{display:none}
 }
 
+/* Spinning circle badges ("Beyond the ordinary") */
+@keyframes spin{to{rotate:360deg}}
+
 /* Reduced motion: stop the ticker, the spinning badge and the scroll reveals. */
 @media (prefers-reduced-motion:reduce){
-  .marq .track,.badge{animation:none}
+  .marq .track,.badge,.band .bd2{animation:none}
   .rev{opacity:1!important;transform:none!important;transition:none!important}
 }
 
-/* Desktop: wheel scrolling and anchor jumps are eased by nav.js, so the browser's own smooth scroll stays off */
-html.lerp-scroll{scroll-behavior:auto!important}
 
 /* Header product search (every page) */
 .nav .search{position:relative;display:flex;align-items:center;gap:8px;background:var(--grey-1,#f5f5f4);border:1px solid var(--grey-2,#e4e4e2);padding:0 14px;height:42px;min-width:210px;color:var(--grey-3,#5b6163);margin-right:16px;transition:border-color .18s,filter .35s ease,opacity .35s ease}
@@ -128,7 +121,6 @@ html.lerp-scroll{scroll-behavior:auto!important}
 .cartbtn.has .n{background:var(--bp-teal);color:var(--bp-black)}
 .cartbtn:focus-visible{outline:2px solid var(--bp-teal);outline-offset:2px}
 @media (max-width:1000px){.cartbtn{margin-right:8px;padding:0 12px}.cartbtn .lbl{display:none}}
-.nav:has(nav a:hover) .cartbtn,.nav:has(>.cta:hover) .cartbtn{filter:blur(var(--fx-blur));opacity:var(--fx-dim)}
 
 /* Cart drawer */
 .cartd{position:fixed;inset:0;z-index:95}

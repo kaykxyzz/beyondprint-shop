@@ -33,44 +33,11 @@ if(matchMedia('(prefers-reduced-motion:reduce)').matches){
   document.querySelectorAll('video[autoplay]').forEach(v=>{v.removeAttribute('autoplay');v.pause()});
 }
 
-/* Smooth wheel scrolling: the page eases toward where the wheel sends it (desktop mouse and trackpad only).
-   Run-ahead is capped so repeated flicks glide at a steady pace instead of stacking up speed.
-   Any mouse press (including holding the wheel to autoscroll) hands control straight back to the browser.
-   Keyboard, scrollbar and touch stay native. Off for reduced motion. */
+/* Native scrolling everywhere (the eased wheel hijack made scrolling feel laggy).
+   Same-page anchors and back-to-top still glide, landing below the sticky header. */
 (() => {
-  const root = document.documentElement;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
-  const S = window.BPScroll = { ease: .035, wheel: 2, lead: 450, to: y => window.scrollTo({ top: y, behavior: still ? 'auto' : 'smooth' }) };
-  if (fine && !still) {
-    root.classList.add('lerp-scroll');
-    let target = scrollY, cur = scrollY, active = false, last = 0;
-    const max = () => root.scrollHeight - innerHeight;
-    const inner = el => { for (; el && el !== document.body; el = el.parentElement) {
-      const o = getComputedStyle(el).overflowY; if ((o === 'auto' || o === 'scroll') && el.scrollHeight > el.clientHeight + 1) return true; } return false; };
-    const stop = () => { active = false; target = cur = scrollY; };
-    const step = now => {
-      if (!active) return;
-      const dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
-      cur += (target - cur) * (1 - Math.pow(1 - S.ease, dt * 60));
-      if (Math.abs(target - cur) < .4) { cur = target; active = false; }
-      window.scrollTo(0, cur);
-      if (active) requestAnimationFrame(step);
-    };
-    const go = () => { if (!active) { active = true; last = performance.now(); requestAnimationFrame(step); } };
-    addEventListener('wheel', e => {
-      if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY) || inner(e.target)) return;
-      e.preventDefault();
-      const d = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1) * S.wheel;
-      if (!active) { target = cur = scrollY; }
-      target = Math.max(0, Math.min(max(), Math.max(cur - S.lead, Math.min(cur + S.lead, target + d))));
-      go();
-    }, { passive: false });
-    addEventListener('pointerdown', stop, { passive: true });
-    addEventListener('keydown', stop, { passive: true });
-    addEventListener('scroll', () => { if (!active) target = cur = scrollY; }, { passive: true });
-    S.to = y => { target = Math.max(0, Math.min(max(), y)); if (!active) cur = scrollY; go(); };
-  }
+  const S = window.BPScroll = { to: y => window.scrollTo({ top: y, behavior: still ? 'auto' : 'smooth' }) };
   /* same-page anchors (#quote, #shop…) glide with the same feel, landing below the sticky header */
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented) return;
