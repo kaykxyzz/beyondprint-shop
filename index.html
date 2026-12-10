@@ -120,9 +120,6 @@ header.sc{box-shadow:var(--sh-card)}
   linear-gradient(rgba(255,255,255,.69),rgba(255,255,255,.82)),url(assets/brick.jpg) center/cover}
 .wgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
 .pol{background:#fff;padding:10px 10px 0;box-shadow:var(--sh-card);border:1px solid var(--grey-2);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
-.pol:nth-child(odd){transform:rotate(-1.6deg)}
-.pol:nth-child(even){transform:rotate(1.4deg)}
-.pol:hover{transform:rotate(0) translateY(-6px);box-shadow:var(--sh-lift);z-index:2;position:relative}
 .pol img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top}
 .pol .bar{background:var(--bp-aqua);margin:10px -10px 0;padding:10px 14px;font-family:var(--font-tall);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;display:flex;justify-content:space-between;color:var(--bp-black)}
 .pol:nth-child(3) .bar{background:var(--bp-pink)}
@@ -344,11 +341,10 @@ footer.site{background:var(--bp-black);color:#fff;padding:72px 0 0}
   <div class="wrap nav">
     <a class="logo" href="./"><img src="assets/logo.svg" alt="Beyond Print"></a>
     <nav>
-      <a href="shop/">Shop</a>
-      <a href="print/">Print</a>
-      <a href="apparel/">Apparel</a>
-      <a href="promo/">Promo</a>
-      <a href="work/">Our work</a>
+      <a href="shop/" data-mega="shop">Shop</a>
+      <a href="shop/#brands" data-mega="brands">Brands</a>
+      <a href="#specials">Specials</a>
+      <a href="about/">About</a>
       <a href="contact/">Contact</a>
     </nav>
     <div class="sp"></div>
@@ -356,9 +352,7 @@ footer.site{background:var(--bp-black);color:#fff;padding:72px 0 0}
     <button class="burger" onclick="document.querySelector('.mnav').classList.toggle('open')">Menu</button>
   </div>
   <div class="mnav">
-    <a href="shop/">Shop</a>
-    <a href="print/">Print</a>
-    <a href="apparel/">Apparel</a><a href="promo/">Promo</a><a href="work/">Our work</a>
+    <a href="shop/">Shop all</a><a href="#specials">Specials</a><a href="about/">About</a>
     <a href="contact/">Contact</a><a href="#quote">Get a quote →</a>
   </div>
 </header>
@@ -384,74 +378,10 @@ footer.site{background:var(--bp-black);color:#fff;padding:72px 0 0}
 
 <div class="marq" aria-hidden="true">
   <div class="track">
-    <span>Custom Apparel</span><span>Business Cards</span><span>Hi Vis</span><span>Signage</span><span>Headwear</span><span>Docket Books</span><span>Stickers &amp; Labels</span><span>Drinkware</span><span>Promo Merch</span><span>Fishing Shirts</span>
-    <span>Custom Apparel</span><span>Business Cards</span><span>Hi Vis</span><span>Signage</span><span>Headwear</span><span>Docket Books</span><span>Stickers &amp; Labels</span><span>Drinkware</span><span>Promo Merch</span><span>Fishing Shirts</span>
+    <span>Custom Apparel</span><span>Business Cards</span><span>Hi Vis</span><span>Signage</span><span>Headwear</span><span>Docket Books</span><span>Stickers &amp; Labels</span><span>Drinkware</span><span>Promo Merch</span><span>Engravables</span>
+    <span>Custom Apparel</span><span>Business Cards</span><span>Hi Vis</span><span>Signage</span><span>Headwear</span><span>Docket Books</span><span>Stickers &amp; Labels</span><span>Drinkware</span><span>Promo Merch</span><span>Engravables</span>
   </div>
 </div>
-
-<section class="pillars" id="pillars">
-  <div class="wrap">
-    <div class="sec-head rev">
-      <div>
-        <div class="kicker">What we do</div>
-        <h2 class="h2">One roof. Three trades.</h2>
-        <p class="sub">From concept to creation — every job designed, produced and quality-checked by the same local team.</p>
-      </div>
-      <span class="script script-tag">No shortcuts, ever.</span>
-    </div>
-    <div class="pgrid">
-      <div class="pcard rev">
-        <div class="tex"><img loading="lazy" decoding="async" src="assets/mock-print.webp" alt="Beyond Print business cards"><span class="n">01</span></div>
-        <div class="bd">
-          <h3>Print, Sticker &amp; Signage</h3>
-          <p>Commercial print and signage done in-house — business cards and docket books to stickers, acrylic and event signage.</p>
-          <ul>
-            <li>Business print</li>
-            <li>Stickers &amp; labels</li>
-            <li>Signage</li>
-            <li>Acrylic signage</li>
-            <li>Event signage</li>
-            <li>Docket books</li>
-            <li>Flyers &amp; brochures</li>
-          </ul>
-          <a class="go" href="print/">Explore print &amp; signage <b>→</b></a>
-        </div>
-      </div>
-      <div class="pcard rev">
-        <div class="tex"><img loading="lazy" decoding="async" src="assets/mock-cap.webp" alt="Beyond Print embroidered snapback"><span class="n">02</span></div>
-        <div class="bd">
-          <h3>Promo Solutions</h3>
-          <p>Branded merch people actually keep — drinkware, towels, engravables and giveaways that work.</p>
-          <ul>
-            <li>Promo &amp; merchandise</li>
-            <li>Drinkware &amp; coolers</li>
-            <li>Custom sand-free towels</li>
-            <li>Engravables</li>
-            <li>Keyrings &amp; magnets</li>
-            <li>Corporate gifts</li>
-          </ul>
-          <a class="go" href="promo/">Explore promo <b>→</b></a>
-        </div>
-      </div>
-      <div class="pcard rev">
-        <div class="tex"><img loading="lazy" decoding="async" src="assets/mock-fishing.webp" alt="Custom sublimated fishing shirt"><span class="n">03</span></div>
-        <div class="bd">
-          <h3>Apparel Solutions</h3>
-          <p>Uniforms, workwear and custom apparel — printed and embroidered on-site.</p>
-          <ul>
-            <li>Custom apparel</li>
-            <li>Polos &amp; uniforms</li>
-            <li>Workwear &amp; hi vis</li>
-            <li>Headwear</li>
-            <li>Custom fishing shirts</li>
-            <li>Embroidery</li>
-          </ul>
-          <a class="go" href="apparel/">Explore apparel <b>→</b></a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section class="cats" id="shop">
   <div class="wrap">
@@ -464,14 +394,14 @@ footer.site{background:var(--bp-black);color:#fff;padding:72px 0 0}
       <a class="btn btn-outline" href="shop/">View all products <span class="arw">→</span></a>
     </div>
     <div class="cgrid">
-      <a class="cat rev" href="shop/#cat-apparel"><div class="im"><img loading="lazy" decoding="async" src="assets/mock-tee.webp" alt="Tees & singlets"></div><div class="bar">Tees &amp; Singlets<span>240+ styles</span></div></a>
-      <a class="cat rev" href="shop/#cat-apparel"><div class="im"><img loading="lazy" decoding="async" src="assets/mock-cap.webp" alt="Headwear"></div><div class="bar">Headwear<span>120+ styles</span></div></a>
-      <a class="cat rev" href="shop/#cat-apparel"><div class="im"><img loading="lazy" decoding="async" src="assets/mock-fishing.webp" alt="Custom fishing shirts"></div><div class="bar">Fishing Shirts<span>Fully custom</span></div></a>
-      <a class="cat rev" href="shop/#cat-apparel"><div class="im"><img loading="lazy" decoding="async" src="assets/mock-polo.webp" alt="Polos & uniforms"></div><div class="bar">Polos &amp; Uniforms<span>180+ styles</span></div></a>
-      <a class="cat rev" href="shop/#cat-stickers"><div class="im"><img loading="lazy" decoding="async" src="assets/mock-stickers.webp" alt="Stickers & labels"></div><div class="bar">Stickers &amp; Labels<span>Made in-house</span></div></a>
-      <a class="cat rev" href="shop/#cat-print"><div class="im"><img loading="lazy" decoding="async" src="assets/site/sign--yeppoon-pharmacy-fascia-signs.webp" alt="Shopfront signage for Yeppoon Day &amp; Night Pharmacy"></div><div class="bar">Signage<span>Made in-house</span></div></a>
-      <a class="cat rev" href="shop/#cat-print"><div class="im"><img loading="lazy" decoding="async" src="assets/mock-print.webp" alt="Business print"></div><div class="bar">Business Print<span>Cards to brochures</span></div></a>
-      <a class="cat rev" href="shop/#cat-promo"><div class="im"><img loading="lazy" decoding="async" src="assets/mock-cooler.webp" alt="Drinkware & coolers"></div><div class="bar">Drinkware &amp; Coolers<span>90+ styles</span></div></a>
+      <a class="cat rev" href="shop/#sub-tees-singlets"><div class="im"><img loading="lazy" decoding="async" src="assets/mock-tee.webp" alt="Tees & singlets"></div><div class="bar">Tees &amp; Singlets<span>240+ styles</span></div></a>
+      <a class="cat rev" href="shop/#sub-headwear"><div class="im"><img loading="lazy" decoding="async" src="assets/mock-cap.webp" alt="Headwear"></div><div class="bar">Headwear<span>120+ styles</span></div></a>
+      <a class="cat rev" href="shop/#sub-fishing-shirts"><div class="im"><img loading="lazy" decoding="async" src="assets/mock-fishing.webp" alt="Custom fishing shirts"></div><div class="bar">Fishing Shirts<span>Fully custom</span></div></a>
+      <a class="cat rev" href="shop/#sub-polos-uniforms"><div class="im"><img loading="lazy" decoding="async" src="assets/mock-polo.webp" alt="Polos & uniforms"></div><div class="bar">Polos &amp; Uniforms<span>180+ styles</span></div></a>
+      <a class="cat rev" href="shop/#sub-stickers-labels"><div class="im"><img loading="lazy" decoding="async" src="assets/mock-stickers.webp" alt="Stickers & labels"></div><div class="bar">Stickers &amp; Labels<span>Made in-house</span></div></a>
+      <a class="cat rev" href="shop/#sub-signage"><div class="im"><img loading="lazy" decoding="async" src="assets/mock-sign.webp" alt="Beyond Print sign"></div><div class="bar">Signage<span>Made in-house</span></div></a>
+      <a class="cat rev" href="shop/#sub-business-print"><div class="im"><img loading="lazy" decoding="async" src="assets/mock-print.webp" alt="Business print"></div><div class="bar">Business Print<span>Cards to brochures</span></div></a>
+      <a class="cat rev" href="shop/#sub-drinkware-coolers"><div class="im"><img loading="lazy" decoding="async" src="assets/mock-cooler.webp" alt="Drinkware & coolers"></div><div class="bar">Drinkware &amp; Coolers<span>90+ styles</span></div></a>
     </div>
   </div>
 </section>
@@ -549,7 +479,71 @@ footer.site{background:var(--bp-black);color:#fff;padding:72px 0 0}
   </div>
 </section>
 
-<section class="work">
+<section class="pillars" id="pillars">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <div>
+        <div class="kicker">What we do</div>
+        <h2 class="h2">One roof. Three trades.</h2>
+        <p class="sub">From concept to creation — every job designed, produced and quality-checked by the same local team.</p>
+      </div>
+      <span class="script script-tag">No shortcuts, ever.</span>
+    </div>
+    <div class="pgrid">
+      <div class="pcard rev">
+        <div class="tex"><img loading="lazy" decoding="async" src="assets/mock-print.webp" alt="Beyond Print business cards"><span class="n">01</span></div>
+        <div class="bd">
+          <h3>Print, Sticker &amp; Signage</h3>
+          <p>Commercial print and signage done in-house — business cards and docket books to stickers, acrylic and event signage.</p>
+          <ul>
+            <li>Business print</li>
+            <li>Stickers &amp; labels</li>
+            <li>Signage</li>
+            <li>Acrylic signage</li>
+            <li>Event signage</li>
+            <li>Docket books</li>
+            <li>Flyers &amp; brochures</li>
+          </ul>
+          <a class="go" href="shop/#cat-print">Shop print, signs &amp; stickers <b>→</b></a>
+        </div>
+      </div>
+      <div class="pcard rev">
+        <div class="tex"><img loading="lazy" decoding="async" src="assets/mock-cap.webp" alt="Beyond Print embroidered snapback"><span class="n">02</span></div>
+        <div class="bd">
+          <h3>Promo Solutions</h3>
+          <p>Branded merch people actually keep — drinkware, towels, engravables and giveaways that work.</p>
+          <ul>
+            <li>Promo &amp; merchandise</li>
+            <li>Drinkware &amp; coolers</li>
+            <li>Custom sand-free towels</li>
+            <li>Engravables</li>
+            <li>Keyrings &amp; magnets</li>
+            <li>Corporate gifts</li>
+          </ul>
+          <a class="go" href="shop/#cat-promo">Shop promo <b>→</b></a>
+        </div>
+      </div>
+      <div class="pcard rev">
+        <div class="tex"><img loading="lazy" decoding="async" src="assets/site/apparel--workshirts.webp" alt="Branded hi-vis work shirts"><span class="n">03</span></div>
+        <div class="bd">
+          <h3>Apparel, Workwear &amp; Hi Vis</h3>
+          <p>Uniforms, workwear and custom apparel — printed and embroidered on-site.</p>
+          <ul>
+            <li>Custom apparel</li>
+            <li>Polos &amp; uniforms</li>
+            <li>Workwear &amp; hi vis</li>
+            <li>Headwear</li>
+            <li>Custom fishing shirts</li>
+            <li>Embroidery</li>
+          </ul>
+          <a class="go" href="shop/#cat-apparel">Shop apparel <b>→</b></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="specials">
   <div class="wrap">
     <div class="sec-head rev">
       <div>
@@ -557,12 +551,12 @@ footer.site{background:var(--bp-black);color:#fff;padding:72px 0 0}
         <h2 class="h2">Real jobs. Real deals.</h2>
         <p class="sub">Bundles and giveaways on right now — grab one before it's gone.</p>
       </div>
-      <a class="btn btn-dark" href="shop/">Shop the range <span class="arw">→</span></a>
+      <a class="btn btn-dark" href="#quote">Ask about a deal <span class="arw">→</span></a>
     </div>
     <div class="wgrid">
       <div class="pol rev"><img loading="lazy" decoding="async" src="assets/promo-win.webp" alt="Win 10 custom fishing shirts promotion"><div class="bar"><span>Promo</span><span>Fishing shirts</span></div></div>
       <div class="pol rev"><img loading="lazy" decoding="async" src="assets/tee-deal.webp" alt="Double 6 deal pack — tees and caps"><div class="bar"><span>Apparel</span><span>Tee 6-pack</span></div></div>
-      <div class="pol rev"><img loading="lazy" decoding="async" src="assets/site/print-stickers-and-labels--yepp-brewery-label-stickers-stack.webp" alt="Yepp Brewery label stickers"><div class="bar"><span>Print</span><span>Product labels</span></div></div>
+      <div class="pol rev"><img loading="lazy" decoding="async" src="assets/newsletter.webp" alt="ACM signage special: 2400×600mm for $250 plus GST"><div class="bar"><span>Sign</span><span>ACM special</span></div></div>
       <div class="pol rev"><img loading="lazy" decoding="async" src="assets/caps-giveaway.webp" alt="Caps giveaway promotion"><div class="bar"><span>Promo</span><span>Caps giveaway</span></div></div>
     </div>
   </div>
@@ -576,10 +570,10 @@ footer.site{background:var(--bp-black);color:#fff;padding:72px 0 0}
     </div>
     <div class="steps">
       <div class="step rev"><div class="num">01</div><b>Pick your product</b><p>Choose the item, colours, sizes and quantity.</p></div>
-      <div class="step rev"><div class="num">02</div><b>Add your logo &amp; order</b><p>Upload your artwork and check out securely.</p></div>
-      <div class="step rev"><div class="num">03</div><b>Free art proof</b><p>Once your order's in, we send a proof. Nothing prints until you approve it.</p></div>
-      <div class="step rev"><div class="num">04</div><b>Production</b><p>Made in-house and checked twice before it leaves the workshop.</p></div>
-      <div class="step rev"><div class="num">05</div><b>Delivered</b><p>Freight to your door, anywhere in Australia.</p></div>
+      <div class="step rev"><div class="num">02</div><b>We quote</b><p>We come back with options and honest pricing.</p></div>
+      <div class="step rev"><div class="num">03</div><b>Artwork approval</b><p>Order placed — your branding proofed on the product, and nothing prints until you approve it.</p></div>
+      <div class="step rev"><div class="num">04</div><b>Payment</b><p>Simple, sorted, receipted. No surprises on the invoice.</p></div>
+      <div class="step rev"><div class="num">05</div><b>Production</b><p>Made in-house, checked twice, delivered anywhere in Australia.</p></div>
     </div>
     <p class="note rev"><span class="script">Quality before price.</span> If it's not right, it doesn't leave the workshop.</p>
   </div>

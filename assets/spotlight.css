@@ -19,23 +19,11 @@
 .nav nav.ind-on .ind{opacity:1}
 @media (prefers-reduced-motion:reduce){.nav nav .ind{transition:opacity .2s ease}}
 
-/* Real jobs: the hovered card floats up, grows and tilts with the cursor;
-   its neighbours make room and spring back like linked carriages. */
-.wgrid .pol.on,.wgrid .pol:not(.rev){--sx:0px;--ty:0px;--s:1;--rx:0deg;--ry:0deg;position:relative;
-  transform:perspective(900px) translateX(var(--sx)) translateY(var(--ty)) scale(var(--s)) rotateX(var(--rx)) rotateY(var(--ry));
-  transition:opacity .6s ease,transform .75s cubic-bezier(.34,1.45,.64,1),box-shadow .5s ease}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){
-  .wgrid .pol.on:hover,.wgrid .pol:not(.rev):hover{--ty:-22px;--s:1.14;z-index:3;
-    transition:opacity .6s ease,transform .45s cubic-bezier(.22,1,.36,1),box-shadow .5s ease;
-    box-shadow:0 2px 4px rgba(17,20,23,.06),0 18px 34px -10px rgba(17,20,23,.2),0 44px 70px -24px rgba(39,110,102,.38)}
-  .wgrid .pol:hover+.pol{--sx:34px;--s:.94}
-  .wgrid .pol:hover+.pol~.pol{--sx:18px;--s:.97}
-  .wgrid .pol:has(+.pol:hover){--sx:-34px;--s:.94}
-  .wgrid .pol:has(+.pol+.pol:hover),.wgrid .pol:has(+.pol+.pol+.pol:hover){--sx:-18px;--s:.97}
-}
-@media (hover:hover) and (prefers-reduced-motion:reduce){
-  .wgrid .pol:hover{box-shadow:0 18px 34px -10px rgba(17,20,23,.2)}
-}
+/* Specials (Real jobs): Coastal Studio polaroids — tilted at rest, they straighten and lift when hovered. */
+.wgrid .pol{rotate:-1.6deg;transition:opacity .6s ease,transform .6s ease,rotate .25s ease,translate .25s ease,box-shadow .25s ease}
+.wgrid .pol:nth-child(even){rotate:1.4deg}
+@media (hover:hover){.wgrid .pol:hover{rotate:0deg;translate:0 -6px;box-shadow:var(--sh-lift);position:relative;z-index:2}}
+@media (prefers-reduced-motion:reduce){.wgrid .pol{transition:none}}
 
 /* Script accents: never fake-bold a stand-in font if Shelby can't load. */
 .script,.prod .price span{font-synthesis:none}
@@ -166,3 +154,36 @@ footer.site .fsocial a{min-width:40px;min-height:40px;display:inline-grid;place-
 @media (max-width:1100px) and (min-width:1001px){.nav nav{gap:16px}.nav nav a{font-size:11.5px}.cartbtn .lbl{display:none}}
 /* Phones: logo, cart and menu only; "Get a quote" lives in the menu */
 @media (max-width:640px){.nav .cta{display:none}.cartbtn{margin-right:8px;height:40px}}
+
+/* Mega menu (built by nav.js) */
+.nav nav [data-mega]::after{content:"";display:inline-block;width:6px;height:6px;margin-left:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .2s ease}
+.nav nav [data-mega][aria-expanded="true"]::after{transform:translateY(0) rotate(225deg)}
+.mega{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid var(--grey-2);border-bottom:2px solid var(--bp-black);box-shadow:0 24px 40px -20px rgba(17,20,23,.25);z-index:60;padding:30px 0 34px;animation:megaIn .18s ease}
+.mega[hidden]{display:none}
+@keyframes megaIn{from{opacity:0;transform:translateY(-6px)}}
+.mm-cols{display:grid;grid-template-columns:repeat(4,1fr) 1.3fr;gap:28px}
+.mm-h{display:block;font:500 12.5px var(--font-tall);letter-spacing:.16em;text-transform:uppercase;color:var(--bp-black);padding-bottom:10px;margin-bottom:8px;border-bottom:2px solid var(--bp-black)}
+.mm-col ul{list-style:none;margin:0 0 10px;padding:0}
+.mm-col li a{display:block;padding:7px 0;font-size:14px;color:var(--bp-charcoal);transition:color .15s ease,transform .15s ease}
+.mm-col li a:hover,.mm-col li a:focus-visible{color:var(--bp-teal-deep,#468e86);transform:translateX(3px)}
+.mm-all{font:500 11.5px var(--font-tall);letter-spacing:.14em;text-transform:uppercase;color:var(--bp-teal-deep,#468e86)}
+.mm-feat{position:relative;display:block;overflow:hidden;border:2px solid var(--bp-black);align-self:start}
+.mm-feat img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;display:block;transition:transform .35s ease}
+.mm-feat:hover img{transform:scale(1.04)}
+.mm-feat span{display:block;background:var(--bp-black);color:#fff;padding:10px 14px;font:500 12px var(--font-tall);letter-spacing:.14em;text-transform:uppercase}
+.mm-brands{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.mm-brands a{display:grid;place-items:center;height:84px;border:1px solid var(--grey-2);padding:14px;transition:border-color .15s ease,background .15s ease}
+.mm-brands a:hover,.mm-brands a:focus-visible{border-color:var(--bp-black);background:var(--grey-1,#f5f5f4)}
+.mm-brands img{max-height:40px;max-width:100%;object-fit:contain}
+.mm-note{margin-top:18px;font-size:13.5px;color:var(--muted)}
+.mm-note a{color:var(--bp-teal-deep,#468e86);text-decoration:underline}
+@media (max-width:1000px){.mega{display:none}}
+@media (prefers-reduced-motion:reduce){.mega{animation:none}.mm-col li a{transition:none}}
+/* phone menu groups */
+.mnav details{border-bottom:1px solid var(--grey-2)}
+.mnav summary{cursor:pointer;list-style:none;font-family:var(--font-tall);font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:13px 32px;color:var(--bp-black);display:flex;justify-content:space-between}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav summary::after{content:"+";font-size:16px}
+.mnav details[open] summary::after{content:"–"}
+.mnav details div{display:flex;flex-direction:column;padding:0 0 8px}
+.mnav details div a{text-transform:none;letter-spacing:0;font-family:var(--font-body);font-size:14.5px;padding:10px 32px 10px 48px}

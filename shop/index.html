@@ -22,6 +22,10 @@
   .chips button[aria-pressed="true"]{background:var(--bp-black);color:#fff;border-color:var(--bp-black)}
   .chips button:focus-visible,.shopbar select:focus-visible{outline:2px solid var(--bp-teal);outline-offset:2px}
   .shopbar .r{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--muted)}
+  .shopbar .r{flex-wrap:wrap}
+  .shopbar{scroll-margin-top:calc(var(--hd-h,77px) + 16px)}
+  #shopgrid .none{grid-column:1/-1;padding:40px 0;text-align:center;color:var(--muted)}
+  #shopgrid .none a{color:var(--bp-teal-deep);text-decoration:underline}
   .shopbar select{height:40px;border:1px solid var(--grey-2);background:#fff;font:400 13px var(--font-body);padding:0 10px;color:var(--bp-black)}
   .sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
   .prod{border:2px solid var(--bp-black);background:#fff;position:relative;display:flex;flex-direction:column;transition:transform .22s var(--ease),box-shadow .22s var(--ease)}
@@ -115,11 +119,10 @@
   <div class="wrap nav">
     <a class="logo" href="../"><img src="../assets/logo.svg" alt="Beyond Print"></a>
     <nav>
-      <a class="on" href="../shop/">Shop</a>
-      <a href="../print/">Print</a>
-      <a href="../apparel/">Apparel</a>
-      <a href="../promo/">Promo</a>
-      <a href="../work/">Our work</a>
+      <a class="on" href="../shop/" data-mega="shop">Shop</a>
+      <a href="../shop/#brands" data-mega="brands">Brands</a>
+      <a href="../#specials">Specials</a>
+      <a href="../about/">About</a>
       <a href="../contact/">Contact</a>
     </nav>
     <div class="sp"></div>
@@ -127,9 +130,7 @@
     <button class="burger" onclick="document.querySelector('.mnav').classList.toggle('open')">Menu</button>
   </div>
   <div class="mnav">
-    <a href="../shop/">Shop</a>
-    <a href="../print/">Print</a>
-    <a href="../apparel/">Apparel</a><a href="../promo/">Promo</a><a href="../work/">Our work</a>
+    <a href="../shop/">Shop all</a><a href="../#specials">Specials</a><a href="../about/">About</a>
     <a href="../contact/">Contact</a><a href="../#quote">Get a quote →</a>
   </div>
 </header>
@@ -147,7 +148,9 @@
   <div class="wrap">
     <div class="shopbar">
       <div class="chips" id="shopchips" role="group" aria-label="Filter by category"></div>
-      <div class="r"><span id="shopcount" aria-live="polite"></span><label class="vh" for="shopsort">Sort products</label>
+      <div class="r"><label class="vh" for="shopsub">Category</label><select id="shopsub"></select>
+        <label class="vh" for="shopbrand">Shop by brand</label><select id="shopbrand"></select>
+        <span id="shopcount" aria-live="polite"></span><label class="vh" for="shopsort">Sort products</label>
         <select id="shopsort"><option value="popular">Most popular</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
     </div>
     <div class="sgrid" id="shopgrid"></div>
@@ -177,11 +180,11 @@
     </div>
     <div>
       <h4>Bigger jobs</h4>
-      <ul><li><a href="https://www.beyondprint.com.au/" target="_blank" rel="noopener">Signs &amp; vehicle branding ↗</a></li></ul>
+      <ul><li><a href="https://www.beyondprint.com.au/" target="_blank" rel="noopener">Signs &amp; vehicle graphics ↗</a></li></ul>
     </div>
     <div>
-      <h4>Print</h4>
-      <ul><li><a href="../print/">Business print</a></li><li><a href="../print/">Stickers &amp; labels</a></li><li><a href="../print/">Flyers &amp; booklets</a></li><li><a href="../print/">Wide format</a></li></ul>
+      <h4>Print, Signs &amp; Stickers</h4>
+      <ul><li><a href="../print/">Business print</a></li><li><a href="../stickers/">Stickers &amp; labels</a></li><li><a href="../shop/#sub-signage">Signage</a></li><li><a href="../shop/#sub-event-signage">Event signage</a></li></ul>
     </div>
     <div>
       <h4>Apparel &amp; Promo</h4>
@@ -189,7 +192,7 @@
     </div>
     <div>
       <h4>Company</h4>
-      <ul><li><a href="../shop/">Shop online</a></li><li><a href="../about/">About us</a></li><li><a href="../how-it-works/">How it works</a></li><li><a href="../work/">Our work</a></li><li><a href="../contact/">Contact</a></li></ul>
+      <ul><li><a href="../shop/">Shop online</a></li><li><a href="../about/">About us</a></li><li><a href="../how-it-works/">How it works</a></li><li><a href="../contact/">Contact</a></li></ul>
     </div>
   </div>
   <div class="fbar">

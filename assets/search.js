@@ -17,7 +17,7 @@
   const search = q => {
     const words = norm(q).split(' ').filter(Boolean); if (!words.length) return [];
     const score = hay => words.every(w => hay.includes(w)) ? words.reduce((s, w) => s + (hay.startsWith(w) ? 2 : 1), 0) : 0;
-    const c = CAT.cats.map(x => ({ n: x.n, u: shop + '#cat-' + x.group, kind: 'cat', s: score(norm(x.n)) + 1 })).filter(x => x.s > 1);
+    const c = CAT.cats.map(x => ({ n: x.n, u: shop + '#sub-' + x.s, kind: 'cat', s: score(norm(x.n)) + 1 })).filter(x => x.s > 1);
     const p = CAT.products.map(x => ({ n: x.n, c: x.c, p: x.p, u: shop + '#p-' + x.id, kind: 'prod', s: score(norm(x.n + ' ' + x.k + ' ' + x.c)) })).filter(x => x.s > 0);
     return [...c.sort((a, b) => b.s - a.s).slice(0, 2), ...p.sort((a, b) => b.s - a.s)].slice(0, 7);
   };

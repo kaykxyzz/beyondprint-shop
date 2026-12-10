@@ -4,25 +4,36 @@
   const { money, tierOf, unit } = CAT;
   const $ = s => document.querySelector(s), grid = $('#shopgrid'), dlg = $('#pdlg');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  let group = 'all', sort = 'popular';
-  const label = { unit: 'units', pack: 'packs', set: 'sets', job: 'job' };
+  let group = 'all', sub = '', brand = '', sort = 'popular';
+  const label = { unit: 'units', pack: 'packs', set: 'sets', sign: 'signs', job: 'job' };
 
   /* filters */
   const chips = $('#shopchips');
   chips.innerHTML = CAT.groups.map(([k, n]) => `<button type="button" data-g="${k}" aria-pressed="${k === group}">${n}</button>`).join('');
-  chips.addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; group = b.dataset.g; render(); });
+  chips.addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; group = b.dataset.g; sub = ''; render(); });
+
+  /* category and brand dropdowns */
+  const subSel = $('#shopsub'), brandSel = $('#shopbrand');
+  subSel.innerHTML = '<option value="">All categories</option>' + CAT.groups.filter(([k]) => k !== 'all').map(([k, n]) => {
+    const cs = CAT.cats.filter(c => c.group === k); return cs.length ? `<optgroup label="${esc(n)}">${cs.map(c => `<option value="${c.s}">${esc(c.n)}</option>`).join('')}</optgroup>` : '';
+  }).join('');
+  brandSel.innerHTML = '<option value="">All brands</option>' + CAT.brands.map(b => `<option value="${b.s}">${esc(b.n)}</option>`).join('');
+  subSel.addEventListener('change', () => { sub = subSel.value; if (sub) group = CAT.cats.find(c => c.s === sub).group; render(); });
+  brandSel.addEventListener('change', () => { brand = brandSel.value; render(); });
   $('#shopsort').addEventListener('change', e => { sort = e.target.value; render(); });
 
   function render() {
     chips.querySelectorAll('[data-g]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.g === group)));
-    let list = CAT.products.filter(p => group === 'all' || p.group === group);
+    subSel.value = sub; brandSel.value = brand;
+    let list = CAT.products.filter(p => (group === 'all' || p.group === group) && (!sub || CAT.slug(p.c) === sub) && (!brand || (p.b && CAT.slug(p.b) === brand)));
     if (sort === 'low') list = [...list].sort((a, b) => a.p - b.p);
     if (sort === 'high') list = [...list].sort((a, b) => b.p - a.p);
     $('#shopcount').textContent = `${list.length} product${list.length === 1 ? '' : 's'}`;
-    grid.innerHTML = list.map(p => `<article class="prod" id="p-${p.id}">
+    grid.innerHTML = list.length ? '' : `<p class="none">Nothing here yet. <a href="../#quote">Ask us for a quote</a> — we can source most products and brands.</p>`;
+    grid.innerHTML += list.map(p => `<article class="prod" id="p-${p.id}">
       <button type="button" class="hit" data-open="${p.id}" aria-label="Customise ${esc(p.n)}"></button>
       <div class="im"><img src="${p.img}" alt="${esc(p.n)}" loading="lazy"></div>
-      <div class="bd"><span class="cat">${esc(p.c)}</span><div class="nm">${esc(p.n)}</div>
+      <div class="bd"><span class="cat">${esc(p.c)}${p.b ? ` · ${esc(p.b)}` : ''}</span><div class="nm">${esc(p.n)}</div>
         <div class="meta"><div class="price"><span>from</span>${money(p.p)}</div><span class="min">Min ${p.min} ${label[p.unit] === 'units' ? '' : label[p.unit]}</span></div>
         <span class="go">Customise <b>→</b></span></div></article>`).join('');
   }
@@ -105,7 +116,12 @@
   /* deep links: #cat-apparel filters, #p-tee-staple opens a product */
   const route = () => {
     const h = location.hash.slice(1);
-    if (h.startsWith('cat-')) { const g = h.slice(4); if (CAT.groups.some(([k]) => k === g)) { group = g; render(); } }
+    if (h === 'cat-stickers') { sub = 'stickers-labels'; group = 'print'; brand = ''; render(); return; }
+    if (h.startsWith('cat-')) { const g = h.slice(4); if (CAT.groups.some(([k]) => k === g)) { group = g; sub = ''; brand = ''; render(); } }
+    if (h.startsWith('sub-')) { const c = CAT.cats.find(c => c.s === h.slice(4)); if (c) { sub = c.s; group = c.group; brand = ''; render(); } }
+    if (h.startsWith('brand-')) { const b = CAT.brands.find(b => b.s === h.slice(6)); if (b) { brand = b.s; group = 'all'; sub = ''; render(); } }
+    if (h === 'brands') { brandSel.focus({ preventScroll: true }); }
+    if (h === 'brands' || /^(cat|sub|brand)-/.test(h)) document.querySelector('.shopbar').scrollIntoView({ block: 'start' });
     if (h.startsWith('p-')) { const p = CAT.byId(h.slice(2)); if (p) { if (group !== 'all' && p.group !== group) { group = 'all'; render(); } openProduct(p.id); } }
   };
   render(); route();
