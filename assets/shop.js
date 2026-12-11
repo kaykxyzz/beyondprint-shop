@@ -7,24 +7,37 @@
   let group = 'all', sub = '', brand = '', sort = 'popular';
   const label = { unit: 'units', pack: 'packs', set: 'sets', sign: 'signs', job: 'job' };
 
-  /* filters */
-  const chips = $('#shopchips');
-  chips.innerHTML = CAT.groups.map(([k, n]) => `<button type="button" data-g="${k}" aria-pressed="${k === group}">${n}</button>`).join('');
-  chips.addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; group = b.dataset.g; sub = ''; render(); });
-
-  /* category and brand dropdowns */
-  const subSel = $('#shopsub'), brandSel = $('#shopbrand');
-  subSel.innerHTML = '<option value="">All categories</option>' + CAT.groups.filter(([k]) => k !== 'all').map(([k, n]) => {
-    const cs = CAT.cats.filter(c => c.group === k); return cs.length ? `<optgroup label="${esc(n)}">${cs.map(c => `<option value="${c.s}">${esc(c.n)}</option>`).join('')}</optgroup>` : '';
+  /* left sidebar: groups with their categories, then brands */
+  const inGroup = g => CAT.products.filter(p => g === 'all' || p.group === g).length;
+  const inSub = c => CAT.products.filter(p => CAT.slug(p.c) === c).length;
+  const inBrand = b => CAT.products.filter(p => p.b && CAT.slug(p.b) === b).length;
+  const btn = (attrs, name, n) => `<button type="button" ${attrs}>${esc(name)} <i>${n}</i></button>`;
+  const catList = $('#sfcats'), brandList = $('#sfbrands'), side = $('#sfilters'), tog = $('#sftoggle'), clear = $('#sfclear');
+  catList.innerHTML = `<li>${btn('data-g="all"', 'All products', inGroup('all'))}</li>` + CAT.groups.filter(([k]) => k !== 'all').map(([k, n]) => {
+    const cs = CAT.cats.filter(c => c.group === k);
+    return `<li class="g">${btn(`data-g="${k}"`, n, inGroup(k))}${cs.length ? `<ul>${cs.map(c => `<li>${btn(`data-sub="${c.s}"`, c.n, inSub(c.s))}</li>`).join('')}</ul>` : ''}</li>`;
   }).join('');
-  brandSel.innerHTML = '<option value="">All brands</option>' + CAT.brands.map(b => `<option value="${b.s}">${esc(b.n)}</option>`).join('');
-  subSel.addEventListener('change', () => { sub = subSel.value; if (sub) group = CAT.cats.find(c => c.s === sub).group; render(); });
-  brandSel.addEventListener('change', () => { brand = brandSel.value; render(); });
+  brandList.innerHTML = `<li>${btn('data-b=""', 'All brands', CAT.products.filter(p => p.b).length)}</li>` + CAT.brands.map(b => `<li>${btn(`data-b="${b.s}"`, b.n, inBrand(b.s))}</li>`).join('');
+  side.addEventListener('click', e => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.g !== undefined) { group = t.dataset.g; sub = ''; }
+    else if (t.dataset.sub !== undefined) { sub = t.dataset.sub; group = CAT.cats.find(c => c.s === sub).group; }
+    else if (t.dataset.b !== undefined) brand = t.dataset.b;
+    else if (t === clear) { group = 'all'; sub = ''; brand = ''; }
+    render(); if (matchMedia('(max-width:860px)').matches) setOpen(false);
+  });
+  const setOpen = o => { side.classList.toggle('open', o); tog.setAttribute('aria-expanded', String(o)); };
+  tog.addEventListener('click', () => setOpen(!side.classList.contains('open')));
   $('#shopsort').addEventListener('change', e => { sort = e.target.value; render(); });
 
   function render() {
-    chips.querySelectorAll('[data-g]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.g === group)));
-    subSel.value = sub; brandSel.value = brand;
+    side.querySelectorAll('[data-g]').forEach(b => b.setAttribute('aria-pressed', String(!sub && b.dataset.g === group)));
+    side.querySelectorAll('[data-sub]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sub === sub)));
+    side.querySelectorAll('[data-b]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.b === brand)));
+    side.querySelectorAll('.g').forEach(li => li.classList.toggle('on', li.firstElementChild.dataset.g === group));
+    clear.hidden = group === 'all' && !sub && !brand;
+    const gName = (CAT.groups.find(([k]) => k === group) || [, 'All products'])[1], sName = sub && CAT.cats.find(c => c.s === sub).n, bName = brand && CAT.brands.find(b => b.s === brand).n;
+    $('#sfnow').textContent = [sName || gName, bName].filter(Boolean).join(' · ');
     let list = CAT.products.filter(p => (group === 'all' || p.group === group) && (!sub || CAT.slug(p.c) === sub) && (!brand || (p.b && CAT.slug(p.b) === brand)));
     if (sort === 'low') list = [...list].sort((a, b) => a.p - b.p);
     if (sort === 'high') list = [...list].sort((a, b) => b.p - a.p);
@@ -120,8 +133,8 @@
     if (h.startsWith('cat-')) { const g = h.slice(4); if (CAT.groups.some(([k]) => k === g)) { group = g; sub = ''; brand = ''; render(); } }
     if (h.startsWith('sub-')) { const c = CAT.cats.find(c => c.s === h.slice(4)); if (c) { sub = c.s; group = c.group; brand = ''; render(); } }
     if (h.startsWith('brand-')) { const b = CAT.brands.find(b => b.s === h.slice(6)); if (b) { brand = b.s; group = 'all'; sub = ''; render(); } }
-    if (h === 'brands') { brandSel.focus({ preventScroll: true }); }
-    if (h === 'brands' || /^(cat|sub|brand)-/.test(h)) document.querySelector('.shopbar').scrollIntoView({ block: 'start' });
+    if (h === 'brands') { setOpen(true); brandList.querySelector('button').focus({ preventScroll: true }); }
+    if (h === 'brands' || /^(cat|sub|brand)-/.test(h)) document.querySelector('.shoplay').scrollIntoView({ block: 'start' });
     if (h.startsWith('p-')) { const p = CAT.byId(h.slice(2)); if (p) { if (group !== 'all' && p.group !== group) { group = 'all'; render(); } openProduct(p.id); } }
   };
   render(); route();

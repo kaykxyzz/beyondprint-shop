@@ -16,18 +16,34 @@
 <style>
   .phero.slim{padding:56px 0 40px;background:linear-gradient(rgba(255,255,255,.82),rgba(255,255,255,.92)),url(../assets/concrete.webp) center/cover}
   .phero.slim .lead{max-width:640px}
-  .shopbar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:26px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chips button{font:500 12px var(--font-tall);letter-spacing:.12em;text-transform:uppercase;padding:0 16px;height:40px;border:1px solid var(--grey-2);background:#fff;color:var(--bp-black);cursor:pointer}
-  .chips button[aria-pressed="true"]{background:var(--bp-black);color:#fff;border-color:var(--bp-black)}
-  .chips button:focus-visible,.shopbar select:focus-visible{outline:2px solid var(--bp-teal);outline-offset:2px}
-  .shopbar .r{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--muted)}
-  .shopbar .r{flex-wrap:wrap}
-  .shopbar{scroll-margin-top:calc(var(--hd-h,77px) + 16px)}
+  .shoplay{display:grid;grid-template-columns:240px 1fr;gap:36px;align-items:start;scroll-margin-top:calc(var(--hd-h,77px) + 16px)}
+  .sfilters{position:sticky;top:calc(var(--hd-h,77px) + 16px);padding-top:13px}
+  .sf-sec{padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid var(--grey-2)}
+  .sf-h{font:500 12px var(--font-tall);letter-spacing:.16em;text-transform:uppercase;color:var(--bp-black);margin:0 0 10px}
+  .sf-list{list-style:none;margin:0;padding:0}
+  .sf-list ul{display:none;list-style:none;margin:2px 0 6px;padding:0 0 0 14px;border-left:1px solid var(--grey-2)}
+  .sf-list button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:34px;padding:4px 8px;border:0;background:none;font:400 14px var(--font-body);color:var(--bp-black);text-align:left;cursor:pointer}
+  .sf-list .g>button{font-weight:600}
+  .sf-list .g.on ul{display:block}
+  .sf-list ul button{font-size:13.5px;min-height:30px;color:#3a444c}
+  .sf-list button i{font-style:normal;font-size:12px;color:var(--muted)}
+  .sf-list button:hover{background:var(--grey-1,#f2f3f4)}
+  .sf-list button[aria-pressed="true"]{background:var(--bp-black);color:#fff}
+  .sf-list button[aria-pressed="true"] i{color:#cfd5da}
+  .sf-list button:focus-visible,.sf-clear:focus-visible,.sf-toggle:focus-visible,.shopbar select:focus-visible{outline:2px solid var(--bp-teal);outline-offset:2px}
+  .sf-clear{border:0;background:none;padding:0;font:500 13px var(--font-body);color:var(--bp-teal-deep);text-decoration:underline;cursor:pointer}
+  .sf-toggle{display:none}
+  .shopbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;font-size:13px;color:var(--muted)}
+  .shopbar .r{display:flex;align-items:center;gap:10px}
   #shopgrid .none{grid-column:1/-1;padding:40px 0;text-align:center;color:var(--muted)}
   #shopgrid .none a{color:var(--bp-teal-deep);text-decoration:underline}
   .shopbar select{height:40px;border:1px solid var(--grey-2);background:#fff;font:400 13px var(--font-body);padding:0 10px;color:var(--bp-black)}
-  .sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+  @media(max-width:860px){.shoplay{grid-template-columns:1fr;gap:16px}
+    .sf-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;height:46px;padding:0 16px;border:2px solid var(--bp-black);background:#fff;font:500 12px var(--font-tall);letter-spacing:.14em;text-transform:uppercase;color:var(--bp-black);cursor:pointer}
+    .sf-toggle span{font:400 13px var(--font-body);letter-spacing:0;text-transform:none;color:var(--muted)}
+    .sfilters{display:none;position:static;padding-top:18px;border:1px solid var(--grey-2);padding:18px 16px 4px}
+    .sfilters.open{display:block}}
   .prod{border:2px solid var(--bp-black);background:#fff;position:relative;display:flex;flex-direction:column;transition:transform .22s var(--ease),box-shadow .22s var(--ease)}
   .prod:hover{transform:translateY(-4px);box-shadow:var(--sh-lift)}
   .prod .hit{position:absolute;inset:0;z-index:3;background:none;border:0;cursor:pointer}
@@ -95,11 +111,10 @@
   .pd-total b{font:400 30px var(--font-display);color:var(--bp-black);display:block;line-height:1.1}
   .pd-total small{font-size:12px;color:var(--muted)}
   .err{color:#b42318;font-size:13px;margin-top:10px;min-height:18px}
-  @media(max-width:1000px){.sgrid{grid-template-columns:repeat(3,1fr)}}
-  @media(max-width:760px){.sgrid{grid-template-columns:repeat(2,1fr);gap:12px}.pd-body{grid-template-columns:1fr}.pd-img{border-right:0;border-bottom:2px solid var(--bp-black)}
+    @media(max-width:760px){.sgrid{grid-template-columns:repeat(2,1fr);gap:12px}.pd-body{grid-template-columns:1fr}.pd-img{border-right:0;border-bottom:2px solid var(--bp-black)}
     .pd-img img{min-height:0;max-height:300px;position:static}.pd-form{padding:20px 18px}.sizes{grid-template-columns:repeat(3,1fr)}
     #pdlg{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;margin:0}}
-  @media(max-width:480px){.prod .bd{padding:12px}.prod .nm{font-size:13px}.prod .price{font-size:18px}.shopbar .r{width:100%;justify-content:space-between}}
+  @media(max-width:480px){.prod .bd{padding:12px}.prod .nm{font-size:13px}.prod .price{font-size:18px}}
 </style>
 <link rel="stylesheet" href="../assets/spotlight.css">
 </head>
@@ -146,14 +161,19 @@
 
 <section class="sec">
   <div class="wrap">
-    <div class="shopbar">
-      <div class="chips" id="shopchips" role="group" aria-label="Filter by category"></div>
-      <div class="r"><label class="vh" for="shopsub">Category</label><select id="shopsub"></select>
-        <label class="vh" for="shopbrand">Shop by brand</label><select id="shopbrand"></select>
-        <span id="shopcount" aria-live="polite"></span><label class="vh" for="shopsort">Sort products</label>
-        <select id="shopsort"><option value="popular">Most popular</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+    <div class="shoplay">
+      <button type="button" class="sf-toggle" id="sftoggle" aria-expanded="false" aria-controls="sfilters">Filter products <span id="sfnow"></span></button>
+      <aside class="sfilters" id="sfilters" aria-label="Product filters">
+        <div class="sf-sec"><h2 class="sf-h">Categories</h2><ul class="sf-list" id="sfcats"></ul></div>
+        <div class="sf-sec" id="brands"><h2 class="sf-h">Shop by brand</h2><ul class="sf-list" id="sfbrands"></ul></div>
+        <button type="button" class="sf-clear" id="sfclear" hidden>Clear filters</button>
+      </aside>
+      <div class="smain">
+        <div class="shopbar"><span id="shopcount" aria-live="polite"></span>
+          <span class="r"><label for="shopsort">Sort</label><select id="shopsort"><option value="popular">Most popular</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></span></div>
+        <div class="sgrid" id="shopgrid"></div>
+      </div>
     </div>
-    <div class="sgrid" id="shopgrid"></div>
     <div class="shipnote"><span>Free art proof after you order</span><span>Delivered Australia-wide</span><span>Free pickup in Yeppoon</span><span>Prices include GST</span></div>
   </div>
 </section>
