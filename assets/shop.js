@@ -4,7 +4,7 @@
   const { money, tierOf, unit } = CAT;
   const $ = s => document.querySelector(s), grid = $('#shopgrid'), dlg = $('#pdlg');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  let group = 'all', sub = '', brand = '', sort = 'popular';
+  let group = 'all', sub = '', brand = '', colour = '', sort = 'popular';
   const label = { unit: 'units', pack: 'packs', set: 'sets', sign: 'signs', job: 'job' };
 
   /* left sidebar: groups with their categories, then brands */
@@ -23,11 +23,20 @@
     if (t.dataset.g !== undefined) { group = t.dataset.g; sub = ''; }
     else if (t.dataset.sub !== undefined) { sub = t.dataset.sub; group = CAT.cats.find(c => c.s === sub).group; }
     else if (t.dataset.b !== undefined) brand = t.dataset.b;
-    else if (t === clear) { group = 'all'; sub = ''; brand = ''; }
+    else if (t === clear) { group = 'all'; sub = ''; brand = ''; colour = ''; }
     render(); if (matchMedia('(max-width:860px)').matches) setOpen(false);
   });
   const setOpen = o => { side.classList.toggle('open', o); tog.setAttribute('aria-expanded', String(o)); };
   tog.addEventListener('click', () => setOpen(!side.classList.contains('open')));
+  /* colour filter: products match on the swatch colours in products.js */
+  const FAM = [['black', 'Black', ['#111417']], ['white', 'White', ['#ffffff']], ['grey', 'Grey', ['#6e7174']], ['navy', 'Navy', ['#1f3a5f']],
+    ['teal', 'Teal', ['#5eafa6', '#a3dbd3']], ['pink', 'Pink', ['#f8bec2']], ['sand', 'Sand & natural', ['#c9b79c', '#e9e2d4']],
+    ['yellow', 'Yellow', ['#f6c400']], ['orange', 'Orange', ['#f26b1d']], ['lime', 'Lime', ['#c6e86b']]];
+  const hasCol = (p, k) => { const f = FAM.find(x => x[0] === k); return (p.colours || []).some(c => f[2].some(h => String(c).toLowerCase().includes(h))); };
+  const colSel = $('#shopcolour');
+  colSel.innerHTML = '<option value="">All colours</option>' + FAM.map(([k, n]) => [k, n, CAT.products.filter(p => hasCol(p, k)).length])
+    .filter(x => x[2]).map(([k, n, c]) => `<option value="${k}">${esc(n)} (${c})</option>`).join('');
+  colSel.addEventListener('change', () => { colour = colSel.value; render(); });
   $('#shopsort').addEventListener('change', e => { sort = e.target.value; render(); });
 
   function render() {
@@ -35,10 +44,10 @@
     side.querySelectorAll('[data-sub]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sub === sub)));
     side.querySelectorAll('[data-b]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.b === brand)));
     side.querySelectorAll('.g').forEach(li => li.classList.toggle('on', li.firstElementChild.dataset.g === group));
-    clear.hidden = group === 'all' && !sub && !brand;
+    clear.hidden = group === 'all' && !sub && !brand && !colour; colSel.value = colour;
     const gName = (CAT.groups.find(([k]) => k === group) || [, 'All products'])[1], sName = sub && CAT.cats.find(c => c.s === sub).n, bName = brand && CAT.brands.find(b => b.s === brand).n;
-    $('#sfnow').textContent = [sName || gName, bName].filter(Boolean).join(' · ');
-    let list = CAT.products.filter(p => (group === 'all' || p.group === group) && (!sub || CAT.slug(p.c) === sub) && (!brand || (p.b && CAT.slug(p.b) === brand)));
+    $('#sfnow').textContent = [sName || gName, bName, colour && FAM.find(x => x[0] === colour)[1]].filter(Boolean).join(' · ');
+    let list = CAT.products.filter(p => (group === 'all' || p.group === group) && (!sub || CAT.slug(p.c) === sub) && (!brand || (p.b && CAT.slug(p.b) === brand)) && (!colour || hasCol(p, colour)));
     if (sort === 'low') list = [...list].sort((a, b) => a.p - b.p);
     if (sort === 'high') list = [...list].sort((a, b) => b.p - a.p);
     $('#shopcount').textContent = `${list.length} product${list.length === 1 ? '' : 's'}`;

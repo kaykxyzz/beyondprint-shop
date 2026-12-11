@@ -34,7 +34,8 @@
   .sf-clear{border:0;background:none;padding:0;font:500 13px var(--font-body);color:var(--bp-teal-deep);text-decoration:underline;cursor:pointer}
   .sf-toggle{display:none}
   .shopbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;font-size:13px;color:var(--muted)}
-  .shopbar .r{display:flex;align-items:center;gap:10px}
+  .shopbar .r{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+  .shopbar .r select+label{margin-left:8px}
   #shopgrid .none{grid-column:1/-1;padding:40px 0;text-align:center;color:var(--muted)}
   #shopgrid .none a{color:var(--bp-teal-deep);text-decoration:underline}
   .shopbar select{height:40px;border:1px solid var(--grey-2);background:#fff;font:400 13px var(--font-body);padding:0 10px;color:var(--bp-black)}
@@ -114,7 +115,7 @@
     @media(max-width:760px){.sgrid{grid-template-columns:repeat(2,1fr);gap:12px}.pd-body{grid-template-columns:1fr}.pd-img{border-right:0;border-bottom:2px solid var(--bp-black)}
     .pd-img img{min-height:0;max-height:300px;position:static}.pd-form{padding:20px 18px}.sizes{grid-template-columns:repeat(3,1fr)}
     #pdlg{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;margin:0}}
-  @media(max-width:480px){.prod .bd{padding:12px}.prod .nm{font-size:13px}.prod .price{font-size:18px}}
+  @media(max-width:480px){.shopbar{flex-wrap:wrap}.shopbar .r{width:100%;justify-content:space-between}.shopbar .r select{flex:1;min-width:0}.shopbar .r label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.shopbar .r{gap:8px}.prod .bd{padding:12px}.prod .nm{font-size:13px}.prod .price{font-size:18px}}
 </style>
 <link rel="stylesheet" href="../assets/spotlight.css">
 </head>
@@ -170,7 +171,7 @@
       </aside>
       <div class="smain">
         <div class="shopbar"><span id="shopcount" aria-live="polite"></span>
-          <span class="r"><label for="shopsort">Sort</label><select id="shopsort"><option value="popular">Most popular</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></span></div>
+          <span class="r"><label for="shopcolour">Colour</label><select id="shopcolour"></select><label for="shopsort">Sort</label><select id="shopsort"><option value="popular">Most popular</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></span></div>
         <div class="sgrid" id="shopgrid"></div>
       </div>
     </div>
